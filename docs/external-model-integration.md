@@ -6,7 +6,8 @@ small JSON file in its own directory, and Finch reads that file and imports it
 **through its own model-settings transaction**.
 
 The usual use is exposing a local or remote gateway as a single provider in Finch.
-The [Magpie agent plugin](packages/finch) in this repository does exactly that.
+The [Magpie agent plugin](./finch.agent.js) in this repository (see the
+[README](./README.md)) does exactly that.
 
 ## 1. Directory and files
 
@@ -108,7 +109,7 @@ The [Magpie agent plugin](packages/finch) in this repository does exactly that.
 
 ## 5. Reference implementation
 
-- Magpie side: [`packages/finch`](packages/finch) in this repository writes
+- Magpie side: [`finch.agent.js`](./finch.agent.js) in this repository writes
   `<Finch home>/config/integrations/magpie.json`. It is a connect-only agent: it hands
   over the whole eligible catalog and writes the model Magpie selected as
   `defaultModel`.
