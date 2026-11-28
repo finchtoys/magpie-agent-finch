@@ -86,7 +86,7 @@ function modelNames(models) {
 
 /**
  * @param {{ gateway: { v1: string, key: string }, models: GatewayModel[], model?: GatewayModel }} input
- * @returns {{ schemaVersion: 1, id: "magpie", name: "Magpie", protocol: "openai-completions", baseUrl: string, apiKey: string, defaultModel?: string, models: { requestModel: string, name: string, enabled: boolean, supportsVision: boolean, supportsThinking: boolean, contextLength: number }[] }}
+ * @returns {{ schemaVersion: 1, id: "magpie", name: "magpie", protocol: "openai-completions", baseUrl: string, apiKey: string, defaultModel?: string, models: { requestModel: string, name: string, enabled: boolean, supportsVision: boolean, supportsThinking: boolean, contextLength: number }[] }}
  */
 export function connect({ gateway, models, model }) {
   // Unlike PiG, Finch requires a known positive integer context window.
@@ -108,7 +108,7 @@ export function connect({ gateway, models, model }) {
   return {
     schemaVersion: 1,
     id: "magpie",
-    name: "Magpie",
+    name: "magpie",
     protocol: "openai-completions",
     baseUrl: gateway.v1,
     apiKey: gateway.key,

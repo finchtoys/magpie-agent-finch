@@ -47,7 +47,7 @@ test("ships a single import-free agent with no runtime dependencies or install h
 
 test("produces the schema v1 document and maps all model capabilities", () => {
   expect(output([haiku], haiku)).toEqual({
-    schemaVersion: 1, id: "magpie", name: "Magpie", protocol: "openai-completions",
+    schemaVersion: 1, id: "magpie", name: "magpie", protocol: "openai-completions",
     baseUrl: gateway.v1, apiKey: gateway.key, defaultModel: haiku.id,
     models: [{ requestModel: haiku.id, name: "Claude Haiku 5.5", enabled: true, supportsVision: true, supportsThinking: true, contextLength: 200000 }],
   })
