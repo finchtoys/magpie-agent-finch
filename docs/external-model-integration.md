@@ -44,6 +44,9 @@ The [Magpie agent plugin](./finch.agent.js) in this repository (see the
       "supportsVision": true,
       "supportsThinking": true,
       "supportsThinkingModeSwitch": false,
+      "thinkingModes": ["on"],
+      "reasoningLevels": ["low", "medium", "high"],
+      "defaultReasoningEffort": "medium",
       "instant": false,
       "enabled": true
     }
@@ -64,6 +67,9 @@ The [Magpie agent plugin](./finch.agent.js) in this repository (see the
 | `models[].name` | yes | The display name. |
 | `models[].contextLength` | yes | A positive integer context window. **Finch's model definition does not accept an unknown window**: leave a model with an unknown window out of the file. |
 | `models[].supports*`, `instant` | no | Capability flags; omitting one means "unknown". |
+| `models[].thinkingModes` | no | Explicit thinking modes: `[]`, `["on"]`, or `["on", "off"]`. When present, Finch derives `supportsThinking` and `supportsThinkingModeSwitch` from it. |
+| `models[].reasoningLevels` | no | Supported reasoning levels from `low`, `medium`, `high`, `xhigh`, `max`. |
+| `models[].defaultReasoningEffort` | no | Default reasoning level when thinking is enabled; must be an entry in `reasoningLevels`. |
 | `models[].enabled` | no | Defaults to `true`. **The file is the only source of a model's enabled state.** |
 | `defaultModel` | no | Set a model as Finch's default by writing its `requestModel`. It must be one of this document's own `models` and must be `enabled`. |
 
